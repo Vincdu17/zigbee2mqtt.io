@@ -1,0 +1,242 @@
+/* ============================================================
+   Pro UI — Design Tokens
+   Drop-in foundation for any vanilla HTML/CSS project.
+   Light + dark modes via [data-theme] or prefers-color-scheme.
+   ============================================================ */
+
+:root {
+  /* ---- Color: Neutrals (slate scale, OKLCH) ---- */
+  --neutral-0:   oklch(100%   0     0);
+  --neutral-50:  oklch(98.5%  0.002 250);
+  --neutral-100: oklch(96.5%  0.004 250);
+  --neutral-200: oklch(92%    0.006 250);
+  --neutral-300: oklch(86%    0.008 250);
+  --neutral-400: oklch(70%    0.012 250);
+  --neutral-500: oklch(55%    0.014 250);
+  --neutral-600: oklch(44%    0.014 250);
+  --neutral-700: oklch(35%    0.012 250);
+  --neutral-800: oklch(26%    0.01  250);
+  --neutral-900: oklch(18%    0.008 250);
+  --neutral-950: oklch(12%    0.006 250);
+
+  /* ---- Color: Accent (indigo) ---- */
+  --accent-50:  oklch(97%   0.02  270);
+  --accent-100: oklch(94%   0.04  270);
+  --accent-200: oklch(88%   0.08  270);
+  --accent-300: oklch(78%   0.14  270);
+  --accent-400: oklch(68%   0.18  270);
+  --accent-500: oklch(58%   0.21  270); /* default brand */
+  --accent-600: oklch(50%   0.22  270);
+  --accent-700: oklch(42%   0.20  270);
+  --accent-800: oklch(34%   0.16  270);
+  --accent-900: oklch(26%   0.12  270);
+
+  /* ---- Color: Semantic ---- */
+  --success-500: oklch(65%  0.16  150);
+  --success-600: oklch(55%  0.16  150);
+  --warning-500: oklch(78%  0.16  85);
+  --warning-600: oklch(68%  0.16  75);
+  --danger-500:  oklch(63%  0.22  25);
+  --danger-600:  oklch(54%  0.22  25);
+  --info-500:    oklch(70%  0.13  230);
+
+  /* ---- Semantic surface tokens (light theme) ---- */
+  --bg:           var(--neutral-50);
+  --bg-elevated:  var(--neutral-0);
+  --bg-muted:     var(--neutral-100);
+  --bg-hover:     var(--neutral-100);
+  --bg-active:    var(--neutral-200);
+
+  --fg:           var(--neutral-900);
+  --fg-muted:     var(--neutral-600);
+  --fg-subtle:    var(--neutral-500);
+  --fg-on-accent: var(--neutral-0);
+
+  --border:        var(--neutral-200);
+  --border-strong: var(--neutral-300);
+  --ring:          color-mix(in oklch, var(--accent-500) 35%, transparent);
+
+  --brand:         var(--accent-500);
+  --brand-hover:   var(--accent-600);
+  --brand-active:  var(--accent-700);
+  --brand-subtle:  var(--accent-50);
+
+  /* ---- Typography ---- */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs:   0.75rem;   /* 12 */
+  --text-sm:   0.875rem;  /* 14 */
+  --text-base: 1rem;      /* 16 */
+  --text-md:   1.125rem;  /* 18 */
+  --text-lg:   1.25rem;   /* 20 */
+  --text-xl:   1.5rem;    /* 24 */
+  --text-2xl:  1.875rem;  /* 30 */
+  --text-3xl:  2.25rem;   /* 36 */
+  --text-4xl:  3rem;      /* 48 */
+  --text-5xl:  3.75rem;   /* 60 */
+
+  --leading-tight: 1.2;
+  --leading-snug:  1.35;
+  --leading-normal:1.5;
+  --leading-relaxed:1.65;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide:  0.04em;
+
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* ---- Spacing (4px base) ---- */
+  --space-0: 0;
+  --space-1: 0.25rem;  /* 4  */
+  --space-2: 0.5rem;   /* 8  */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --space-10: 8rem;    /* 128 */
+
+  /* ---- Radius ---- */
+  --radius-xs:  4px;
+  --radius-sm:  6px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --radius-xl:  16px;
+  --radius-2xl: 24px;
+  --radius-full:9999px;
+
+  /* ---- Shadows (subtle, layered) ---- */
+  --shadow-xs: 0 1px 2px 0 oklch(0% 0 0 / 0.04);
+  --shadow-sm: 0 1px 2px 0 oklch(0% 0 0 / 0.05), 0 1px 3px 0 oklch(0% 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px oklch(0% 0 0 / 0.07), 0 2px 4px -2px oklch(0% 0 0 / 0.05);
+  --shadow-lg: 0 10px 15px -3px oklch(0% 0 0 / 0.08), 0 4px 6px -4px oklch(0% 0 0 / 0.05);
+  --shadow-xl: 0 20px 25px -5px oklch(0% 0 0 / 0.10), 0 8px 10px -6px oklch(0% 0 0 / 0.05);
+  --shadow-focus: 0 0 0 3px var(--ring);
+
+  /* ---- Motion ---- */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast:   120ms;
+  --duration-normal: 200ms;
+  --duration-slow:   320ms;
+
+  /* ---- Layout ---- */
+  --container-prose: 680px;
+  --container-marketing: 1100px;
+  --container-app: 1400px;
+
+  /* ---- Z-index scale ---- */
+  --z-base:    1;
+  --z-sticky:  10;
+  --z-overlay: 100;
+  --z-modal:   1000;
+  --z-toast:   2000;
+
+  color-scheme: light dark;
+}
+
+/* ---- Dark theme: opt-in via [data-theme="dark"] ---- */
+[data-theme="dark"] {
+  --bg:           var(--neutral-950);
+  --bg-elevated:  var(--neutral-900);
+  --bg-muted:     var(--neutral-900);
+  --bg-hover:     var(--neutral-800);
+  --bg-active:    var(--neutral-700);
+
+  --fg:           var(--neutral-50);
+  --fg-muted:     var(--neutral-400);
+  --fg-subtle:    var(--neutral-500);
+
+  --border:        var(--neutral-800);
+  --border-strong: var(--neutral-700);
+  --ring:          color-mix(in oklch, var(--accent-400) 40%, transparent);
+
+  --brand:         var(--accent-400);
+  --brand-hover:   var(--accent-300);
+  --brand-active:  var(--accent-200);
+  --brand-subtle:  oklch(26% 0.12 270 / 0.4);
+
+  --shadow-xs: 0 1px 2px 0 oklch(0% 0 0 / 0.4);
+  --shadow-sm: 0 1px 2px 0 oklch(0% 0 0 / 0.5), 0 1px 3px 0 oklch(0% 0 0 / 0.5);
+  --shadow-md: 0 4px 6px -1px oklch(0% 0 0 / 0.5), 0 2px 4px -2px oklch(0% 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px oklch(0% 0 0 / 0.55), 0 4px 6px -4px oklch(0% 0 0 / 0.4);
+  --shadow-xl: 0 20px 25px -5px oklch(0% 0 0 / 0.6), 0 8px 10px -6px oklch(0% 0 0 / 0.5);
+}
+
+/* ---- Auto dark mode (when no explicit theme) ---- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg:           var(--neutral-950);
+    --bg-elevated:  var(--neutral-900);
+    --bg-muted:     var(--neutral-900);
+    --bg-hover:     var(--neutral-800);
+    --bg-active:    var(--neutral-700);
+
+    --fg:           var(--neutral-50);
+    --fg-muted:     var(--neutral-400);
+    --fg-subtle:    var(--neutral-500);
+
+    --border:        var(--neutral-800);
+    --border-strong: var(--neutral-700);
+    --ring:          color-mix(in oklch, var(--accent-400) 40%, transparent);
+
+    --brand:         var(--accent-400);
+    --brand-hover:   var(--accent-300);
+    --brand-active:  var(--accent-200);
+    --brand-subtle:  oklch(26% 0.12 270 / 0.4);
+  }
+}
+
+/* ============================================================
+   Reset + base
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, picture, video, canvas, svg { display: block; max-width: 100%; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: none; padding: 0; }
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg);
+}
+h1 { font-size: var(--text-3xl); }
+h2 { font-size: var(--text-2xl); }
+h3 { font-size: var(--text-xl); }
+h4 { font-size: var(--text-lg); }
+code, kbd, samp, pre { font-family: var(--font-mono); font-size: 0.9em; }
+
+/* Universal focus ring */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: var(--radius-sm);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Pro UI starter</title>
+  <link rel="preconnect" href="https://rsms.me/" />
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+  <link rel="stylesheet" href="../references/tokens.css" />
+  <style>
+    /* Page-specific styles below. Keep components in their own file in real projects. */
+    .demo { padding: var(--space-6); max-width: var(--container-app); margin-inline: auto; display: flex; flex-direction: column; gap: var(--space-6); }
+    .theme-toggle { position: fixed; top: var(--space-4); right: var(--space-4); }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="document.documentElement.toggleAttribute('data-theme') || document.documentElement.setAttribute('data-theme','dark')">Toggle dark</button>
+
+  <main class="demo">
+    <header>
+      <h1>Pro UI starter</h1>
+      <p style="color: var(--fg-muted); margin-top: var(--space-2);">Tokens loaded. Drop in components from <code>references/components.md</code>.</p>
+    </header>
+
+    <section>
+      <h2>Buttons</h2>
+      <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-top: var(--space-3);">
+        <!-- Components copied here at build/preview time -->
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Persist theme
+    const saved = localStorage.getItem('theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+    document.querySelector('.theme-toggle').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? '' : 'dark';
+      if (next) document.documentElement.setAttribute('data-theme', next);
+      else document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('theme', next);
+    });
+  </script>
+</body>
+</html>
